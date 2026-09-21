@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Buddy | Asistente Docente Offline-First y Pase de Lista Ágil</title>
+  
+  <!-- SEO & OpenGraph Meta Tags -->
+  <meta name="description" content="Teacher Buddy es el asistente docente offline-first para pase de lista ultra rápido, ponderación de calificaciones en vivo y prevención de deserción escolar. Total privacidad para tus grupos.">
+  <meta name="keywords" content="Teacher Buddy, asistente docente, pase de lista, calificaciones, profesor, docente, offline, privacidad, android, windows, linux">
+  <meta property="og:title" content="Teacher Buddy | Asistente Docente Offline-First">
+  <meta property="og:description" content="Pase de lista ultra rápido en 1 segundo, libro de calificaciones dinámico y radar de alertas tempranas. 100% privado y sin internet.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/logo.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Decorative Glow Blobs -->
+  <div class="bg-glow-blob blob-1"></div>
+  <div class="bg-glow-blob blob-2"></div>
+  <div class="bg-glow-blob blob-3"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand">
+        <img src="assets/logo.png" alt="Teacher Buddy Logo" class="brand-logo">
+        <span>Teacher Buddy</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#caracteristicas">Características</a></li>
+        <li><a href="#demostracion">Demostración</a></li>
+        <li><a href="#descargas">Plataformas</a></li>
+        <li><a href="#faq">Preguntas Frecuentes</a></li>
+      </ul>
+
+      <div>
+        <a href="https://github.com/MrDfour/Teacher-Buddy-Releases" target="_blank" class="btn btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          GitHub Releases
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span id="latest-version-badge">v1.0 • 100% Offline-First</span>
+      </div>
+
+      <h1 class="hero-title">Gestión Escolar Ágil, Inteligente y 100% Privada</h1>
+      
+      <p class="hero-subtitle">
+        Optimiza tu tiempo en el aula. Elimina fórmulas complejas en hojas de cálculo, toma asistencia en segundos y detecta a tiempo a tus alumnos en riesgo, todo desde tu dispositivo y sin depender de internet.
+      </p>
+
+      <div class="hero-ctas">
+        <a id="btn-hero-primary" href="https://github.com/MrDfour/Teacher-Buddy-Releases/releases/latest" class="btn btn-primary btn-lg">
+          <span>🪟</span> Descargar para Windows (.exe)
+        </a>
+        <a href="#descargas" class="btn btn-secondary btn-lg">
+          Ver todas las plataformas
+        </a>
+      </div>
+
+      <p class="detected-os-label" id="detected-os">Detectado: 🪟 Windows</p>
+
+      <!-- Interactive App Showcase Mockup -->
+      <div class="showcase-wrapper" id="demostracion">
+        <div class="showcase-card">
+          <div class="mockup-window">
+            <div class="mockup-header">
+              <div class="mockup-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="mockup-tabs">
+                <button class="mockup-tab active" data-tab="attendance">⚡ Pase de Lista Rápido</button>
+                <button class="mockup-tab" data-tab="gradebook">📊 Libro de Calificaciones</button>
+                <button class="mockup-tab" data-tab="radar">🚨 Radar de Alertas</button>
+              </div>
+            </div>
+
+            <div class="mockup-body">
+              <!-- Tab 1: Attendance -->
+              <div class="tab-pane active" id="pane-attendance">
+                <div class="demo-header-bar">
+                  <span class="demo-title">Grupo: 3° A - Matemáticas III</span>
+                  <span class="keyboard-hint">💡 Atajos de Teclado: <span class="key-badge">1</span> Presente | <span class="key-badge">2</span> Retardo | <span class="key-badge">3</span> Justificada | <span class="key-badge">4</span> Falta</span>
+                </div>
+                <table class="demo-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Alumno</th>
+                      <th>Estado de Asistencia</th>
+                      <th>Atajo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="demo-row">
+                      <td>1</td>
+                      <td>Álvarez Gómez, Sofia</td>
+                      <td><span class="status-badge status-present">Presente</span></td>
+                      <td><span class="key-badge">1</span></td>
+                    </tr>
+                    <tr class="demo-row">
+                      <td>2</td>
+                      <td>Castillo Ramírez, Mateo</td>
+                      <td><span class="status-badge status-late">Retardo</span></td>
+                      <td><span class="key-badge">2</span></td>
+                    </tr>
+                    <tr class="demo-row">
+                      <td>3</td>
+                      <td>Hernández López, Valeria</td>
+                      <td><span class="status-badge status-present">Presente</span></td>
+                      <td><span class="key-badge">1</span></td>
+                    </tr>
+                    <tr class="demo-row">
+                      <td>4</td>
+                      <td>Mendoza Torres, Diego</td>
+                      <td><span class="status-badge status-absent">Falta</span></td>
+                      <td><span class="key-badge">4</span></td>
+                    </tr>
+                    <tr class="demo-row">
+                      <td>5</td>
+                      <td>Vásquez Morales, Camila</td>
+                      <td><span class="status-badge status-justified">Justificada</span></td>
+                      <td><span class="key-badge">3</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Tab 2: Gradebook -->
+              <div class="tab-pane" id="pane-gradebook">
+                <div class="demo-header-bar">
+                  <span class="demo-title">Ponderación en Vivo (Parcial 1)</span>
+                  <span class="keyboard-hint">Exámenes (40%) + Tareas (30%) + Asistencias (30%)</span>
+                </div>
+                <table class="demo-table">
+                  <thead>
+                    <tr>
+                      <th>Alumno</th>
+                      <th>Exámenes (40%)</th>
+                      <th>Tareas (30%)</th>
+                      <th>Asistencia (30%)</th>
+                      <th>Promedio Ponderado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Álvarez Gómez, Sofia</td>
+                      <td>9.5</td>
+                      <td>10.0</td>
+                      <td>10.0</td>
+                      <td><strong style="color: #34d399;">9.8</strong></td>
+                    </tr>
+                    <tr>
+                      <td>Castillo Ramírez, Mateo</td>
+                      <td>8.0</td>
+                      <td>7.5</td>
+                      <td>9.0</td>
+                      <td><strong style="color: #38bdf8;">8.15</strong></td>
+                    </tr>
+                    <tr>
+                      <td>Mendoza Torres, Diego</td>
+                      <td>5.0</td>
+                      <td>6.0</td>
+                      <td>7.0</td>
+                      <td><strong style="color: #f87171;">5.9 (Riesgo)</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Tab 3: Radar -->
+              <div class="tab-pane" id="pane-radar">
+                <div class="demo-header-bar">
+                  <span class="demo-title">Radar de Alertas Tempranas</span>
+                  <span class="keyboard-hint">Detección oportuna para evitar deserción</span>
+                </div>
+                <table class="demo-table">
+                  <thead>
+                    <tr>
+                      <th>Alumno</th>
+                      <th>Faltas Consecutivas</th>
+                      <th>Promedio Actual</th>
+                      <th>Diagnóstico Radar</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Mendoza Torres, Diego</td>
+                      <td><span class="status-badge status-absent">3 faltas</span></td>
+                      <td>5.9</td>
+                      <td><span class="status-badge status-absent">🚨 Alerta Crítica (Inasistencia + Promedio)</span></td>
+                    </tr>
+                    <tr>
+                      <td>Castillo Ramírez, Mateo</td>
+                      <td><span class="status-badge status-late">1 retardo</span></td>
+                      <td>8.15</td>
+                      <td><span class="status-badge status-present">🟢 Estado Normal</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="section" id="caracteristicas">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">¿Por qué Teacher Buddy?</span>
+        <h2 class="section-title">Diseñado por y para Docentes</h2>
+        <p class="section-subtitle">Herramientas pensadas para resolver la complejidad del trabajo en el aula de forma rápida e intuitiva.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📴</div>
+          <h3 class="feature-title">100% Offline-First</h3>
+          <p class="feature-desc">Funciona de manera totalmente autónoma en tu dispositivo. No requiere conexión a internet ni almacenamiento en servidores de terceros.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3 class="feature-title">Pase de Lista Ultra Rápido</h3>
+          <p class="feature-desc">Captura con una sola mano en PC usando las teclas 1, 2, 3 y 4. En dispositivos Android, disfruta de una botonera táctil adaptada a zonas seguras (notch).</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3 class="feature-title">Libro de Calificaciones Dynamic</h3>
+          <p class="feature-desc">Cálculo en vivo de promedios con criterios ponderados (Exámenes, Tareas, Proyectos y Asistencias) vinculados directamente a tus parciales.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🚨</div>
+          <h3 class="feature-title">Radar de Alertas Tempranas</h3>
+          <p class="feature-desc">Identifica inmediatamente a los estudiantes en riesgo por inasistencias o promedios bajos para intervenir de manera oportuna.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📂</div>
+          <h3 class="feature-title">Exportación a Excel e Informes</h3>
+          <p class="feature-desc">Genera reportes formales listos para entregar a la dirección o exporta cualquier expediente a formato Excel (.xlsx) con un clic.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3 class="feature-title">Respaldos Cifrados y Privacidad</h3>
+          <p class="feature-desc">Tus datos están protegidos en tu propio equipo. Genera copias de seguridad cifradas con contraseña cuando lo desees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download Section -->
+  <section class="section" id="descargas">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Descargas</span>
+        <h2 class="section-title">Disponible en tus Dispositivos</h2>
+        <p class="section-subtitle">Instala Teacher Buddy en tu computadora de escritorio o dispositivo móvil sin suscripciones.</p>
+      </div>
+
+      <div class="download-grid">
+        <!-- Windows -->
+        <div class="download-card highlight">
+          <div>
+            <div class="platform-icon">🪟</div>
+            <h3 class="platform-name">Windows</h3>
+            <div class="platform-format">Instalador (.exe)</div>
+            <ul class="platform-specs">
+              <li>✓ Windows 10 y Windows 11 (64-bit)</li>
+              <li>✓ Atajos con teclado numérico</li>
+              <li>✓ Copias de seguridad automáticas</li>
+            </ul>
+          </div>
+          <a href="https://github.com/MrDfour/Teacher-Buddy-Releases/releases/latest" class="btn btn-primary">
+            Descargar para Windows
+          </a>
+        </div>
+
+        <!-- Android -->
+        <div class="download-card">
+          <div>
+            <div class="platform-icon">🤖</div>
+            <h3 class="platform-name">Android</h3>
+            <div class="platform-format">Paquete APK (.apk)</div>
+            <ul class="platform-specs">
+              <li>✓ Android 8.0 o superior</li>
+              <li>✓ Botonera táctil de alta respuesta</li>
+              <li>✓ Soporte para modo oscuro nativo</li>
+            </ul>
+          </div>
+          <a href="https://github.com/MrDfour/Teacher-Buddy-Releases/releases/latest" class="btn btn-secondary">
+            Descargar APK (Android)
+          </a>
+        </div>
+
+        <!-- Linux -->
+        <div class="download-card">
+          <div>
+            <div class="platform-icon">🐧</div>
+            <h3 class="platform-name">Linux</h3>
+            <div class="platform-format">AppImage / .deb</div>
+            <ul class="platform-specs">
+              <li>✓ Ubuntu, Debian, Fedora y derivadas</li>
+              <li>✓ Instalación portable o nativa</li>
+              <li>✓ Bajo consumo de recursos</li>
+            </ul>
+          </div>
+          <a href="https://github.com/MrDfour/Teacher-Buddy-Releases/releases/latest" class="btn btn-secondary">
+            Descargar para Linux
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Dudas Habituales</span>
+        <h2 class="section-title">Preguntas Frecuentes</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Mis datos están seguros si no hay conexión a internet?</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>Sí, al 100%. Teacher Buddy utiliza una arquitectura local ("Offline-First"). Todos los expedientes, nombres de alumnos y calificaciones se guardan de forma cifrada en la memoria interna de tu propio equipo. Nadie fuera de tu dispositivo puede acceder a ellos.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Puedo importar mi lista de alumnos desde Excel?</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>Por supuesto. Puedes copiar directamente la columna de nombres de tu lista en Excel o Word y pegarla al crear tu grupo en Teacher Buddy para dar de alta a todos los alumnos en un solo paso.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Cómo funcionan las copias de seguridad?</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>Desde el menú de Ajustes > Respaldos y Restauración, puedes exportar un archivo cifrado con contraseña. Este archivo lo puedes guardar en tu memoria USB o enviar por correo para restaurar toda tu información en otra computadora o teléfono.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>¿Tiene algún costo o suscripción mensual?</span>
+            <span class="faq-icon">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>No, Teacher Buddy es una aplicación diseñada para apoyar la labor docente sin modelos de suscripción ni cobros ocultos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <img src="assets/logo.png" alt="Teacher Buddy" style="width: 32px; height: 32px; border-radius: 8px;">
+          <span>Teacher Buddy</span>
+        </div>
+        <p class="footer-text">
+          Asistente docente offline-first para pase de lista y ponderación pedagógica.
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <p>© Teacher Buddy. Todos los derechos reservados. Alojado públicamente en GitHub Pages.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App JS -->
+  <script src="app.js"></script>
+</body>
+</html>
