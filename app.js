@@ -3,6 +3,21 @@
    Interactive Features & Dynamic Downloads
    ========================================== */
 
+// Global Configuration
+const CONFIG = {
+  repoOwner: 'MrDfour',
+  repoName: 'Teacher-Buddy-Releases'
+};
+
+// Store detected download URLs
+const directDownloads = {
+  win: `https://github.com/${CONFIG.repoOwner}/${CONFIG.repoName}/releases/latest`,
+  android: `https://github.com/${CONFIG.repoOwner}/${CONFIG.repoName}/releases/latest`,
+  linux: `https://github.com/${CONFIG.repoOwner}/${CONFIG.repoName}/releases/latest`
+};
+
+let currentOS = 'win';
+
 document.addEventListener('DOMContentLoaded', () => {
   initOSDetection();
   initGitHubReleaseFetcher();
@@ -18,18 +33,21 @@ function initOSDetection() {
   const primaryBtn = document.getElementById('btn-hero-primary');
 
   let osName = 'Windows';
-  let downloadUrl = 'https://github.com/MrDfour/Teacher-Buddy-Releases/releases/latest';
   let iconHtml = '🪟';
+  currentOS = 'win';
 
   if (userAgent.includes('android')) {
     osName = 'Android';
     iconHtml = '🤖';
+    currentOS = 'android';
   } else if (userAgent.includes('linux')) {
     osName = 'Linux';
     iconHtml = '🐧';
+    currentOS = 'linux';
   } else if (userAgent.includes('win')) {
     osName = 'Windows';
     iconHtml = '🪟';
+    currentOS = 'win';
   }
 
   if (osLabel) {
@@ -37,27 +55,52 @@ function initOSDetection() {
   }
 
   if (primaryBtn) {
-    primaryBtn.setAttribute('href', downloadUrl);
+    primaryBtn.setAttribute('href', directDownloads[currentOS]);
     primaryBtn.innerHTML = `<span>${iconHtml}</span> Descargar para ${osName}`;
   }
 }
 
-// Fetch latest release metadata from GitHub API
+// Fetch latest release metadata from GitHub API & dynamically assign direct package URLs
 async function initGitHubReleaseFetcher() {
   const versionBadge = document.getElementById('latest-version-badge');
-  const repoOwner = 'MrDfour';
-  const repoName = 'Teacher-Buddy-Releases';
+  const heroBtn = document.getElementById('btn-hero-primary');
+  const winBtn = document.getElementById('btn-download-win');
+  const androidBtn = document.getElementById('btn-download-android');
+  const linuxBtn = document.getElementById('btn-download-linux');
 
   try {
-    const response = await fetch(`https://api.github.com/repos/${repoOwner}/${repoName}/releases/latest`);
+    const response = await fetch(`https://api.github.com/repos/${CONFIG.repoOwner}/${CONFIG.repoName}/releases/latest`);
     if (response.ok) {
       const data = await response.json();
+      
+      // Update Version Badge
       if (versionBadge && data.tag_name) {
         versionBadge.textContent = `${data.tag_name} • 100% Offline-First`;
       }
+
+      // Parse assets for direct download URLs (.exe, .apk, .AppImage / .deb)
+      if (data.assets && Array.isArray(data.assets)) {
+        const exeAsset = data.assets.find(a => a.name.endsWith('.exe') || a.name.endsWith('.msi'));
+        const apkAsset = data.assets.find(a => a.name.endsWith('.apk'));
+        const linuxAsset = data.assets.find(a => a.name.endsWith('.AppImage') || a.name.endsWith('.deb'));
+
+        if (exeAsset) directDownloads.win = exeAsset.browser_download_url;
+        if (apkAsset) directDownloads.android = apkAsset.browser_download_url;
+        if (linuxAsset) directDownloads.linux = linuxAsset.browser_download_url;
+
+        // Apply direct download links to individual buttons
+        if (winBtn && exeAsset) winBtn.href = exeAsset.browser_download_url;
+        if (androidBtn && apkAsset) androidBtn.href = apkAsset.browser_download_url;
+        if (linuxBtn && linuxAsset) linuxBtn.href = linuxAsset.browser_download_url;
+
+        // Update Hero Primary CTA to point to the direct asset of user's detected OS
+        if (heroBtn && directDownloads[currentOS]) {
+          heroBtn.href = directDownloads[currentOS];
+        }
+      }
     }
   } catch (error) {
-    console.log('GitHub API fetch failed or rate limited, using default version display.');
+    console.log('GitHub API fetch fallback:', error);
   }
 }
 
@@ -84,9 +127,7 @@ function initMockupTabs() {
 function initInteractiveDemo() {
   const rows = document.querySelectorAll('.demo-row');
   
-  // Allow interactive clicking on row buttons or key shortcuts
   document.addEventListener('keydown', (e) => {
-    // Only trigger if attendance tab is active
     const attendancePane = document.getElementById('pane-attendance');
     if (!attendancePane || !attendancePane.classList.contains('active')) return;
 
@@ -98,7 +139,6 @@ function initInteractiveDemo() {
     };
 
     if (keyMap[e.key]) {
-      // Find first unassigned or rotate through rows
       const targetRow = Array.from(rows).find(row => row.dataset.simulated !== 'true') || rows[0];
       if (targetRow) {
         const badge = targetRow.querySelector('.status-badge');
@@ -106,7 +146,6 @@ function initInteractiveDemo() {
         badge.textContent = keyMap[e.key].text;
         targetRow.dataset.simulated = 'true';
 
-        // Reset highlight after brief animation
         targetRow.style.backgroundColor = 'rgba(99, 102, 241, 0.15)';
         setTimeout(() => {
           targetRow.style.backgroundColor = 'transparent';
@@ -125,10 +164,8 @@ function initFAQAccordion() {
     question.addEventListener('click', () => {
       const isActive = item.classList.contains('active');
       
-      // Close all
       faqItems.forEach(i => i.classList.remove('active'));
 
-      // Toggle clicked
       if (!isActive) {
         item.classList.add('active');
       }
